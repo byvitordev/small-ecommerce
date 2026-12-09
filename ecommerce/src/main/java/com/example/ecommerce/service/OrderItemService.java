@@ -3,9 +3,12 @@ package com.example.ecommerce.service;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.example.ecommerce.model.OrderItem;
 import com.example.ecommerce.repository.OrderItemRepository;
 
+@Service
 public class OrderItemService {
     
     private final OrderItemRepository orderitemRepository;
@@ -19,8 +22,6 @@ public class OrderItemService {
     }
 
     public OrderItem createOrderItem(OrderItem orderitem){
-
-        
         return orderitemRepository.save(orderitem);
     }
 
