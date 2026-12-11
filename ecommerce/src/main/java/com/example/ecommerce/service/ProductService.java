@@ -1,6 +1,7 @@
 package com.example.ecommerce.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -16,8 +17,12 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    public List<Product> listProduct(){
+    public List<Product> listProducts(){
         return productRepository.findAll();
+    }
+
+    public Optional<Product> findProduct(Long id){
+        return productRepository.findById(id);
     }
 
     public Product createProduct(Product product){

@@ -1,10 +1,12 @@
 package com.example.ecommerce.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.example.ecommerce.model.Order;
+import com.example.ecommerce.model.Product;
 import com.example.ecommerce.model.Status;
 import com.example.ecommerce.repository.OrderRepository;
 
@@ -21,9 +23,13 @@ public class OrderService {
         return orderRepository.findAll();
     }
 
-    public Order createOrder(Order order){
-        order.setStatus(Status.PENDING);
-        return orderRepository.save(order);
+    public Optional<Order> findOrder(Long id){
+        return orderRepository.findById(id);
+    }
+
+    public Order createOrder(Order entity){
+        entity.setStatus(Status.PENDING);
+        return orderRepository.save(entity);
     }
 
     public void deleteOrder(Long id){
